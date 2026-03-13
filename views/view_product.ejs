@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Management</title>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+   
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:40px;
+color: black;
+}
+
+.container{
+width:700px;
+margin:auto;
+background:white;
+padding:60px;
+
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1,h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-bottom:30px;
+
+}
+
+
+
+table th{
+background:#36b936;
+color:white;
+padding:15px;
+margin-left: 60px;
+
+}
+
+table td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+table tr:hover{
+background:#f1f1f1;
+}
+
+.in-stock{
+background:#d4edda;
+color:#155724;
+padding:5px 10px;
+border-radius:5px;
+}
+
+.out-stock{
+background:#f8d7da;
+color:#721c24;
+padding:5px 10px;
+border-radius:5px;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+input,select{
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#388e3c;
+}
+</style>
+</head>
+
+<body>
+<a href="/" style="background-color: rgb(21, 152, 21); border: solid black 1px;color: white;text-decoration: none;padding: 7px;">Add Product</a>
+<div class="container">
+<a href="/view_product" style="color: black;"></a>
+<h1>Product List</h1>
+
+<table>
+<thead>
+<tr>
+<th>Product Name</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Status</th>
+<th>Action</th>
+<th></th>
+</tr>
+</thead>
+
+<tbody>
+
+<%data.map((val,index)=>{%>
+
+<tr>
+<td><%-val.productName%></td>
+<td>$<%-val.productPrice%></td>
+<td><%-val.productQuantity%></td>
+<td><span><%-val.productInStock%></span></td>
+<td><a onclick=" return window.confirm('Are You Sure?')" href="/delete/<%- val._id%>"><i class="fa fa-trash" style="color:red;font-weight:bold"></i></a></td>
+<td><a href="/edit/<%- val._id%>"><i class="fa fa-edit" style="font-weight: bold;color: green;"></i></a></td>
+</tr>
+<%})%>
+
+<%if(data.length<=0){%>
+    <tr>
+        <td colspan="5" style="font-weight: bold;text-align: center;">No Data Found</td>
+    </tr>
+    <%}%>
+
+
+</tbody>
+</table>
+
+
+
+</div>
+
+</body>
+</html>

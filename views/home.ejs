@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Registration</title>
+
+<style>
+    *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#eef2f7;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.form-container{
+background:white;
+padding:40px;
+width:400px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+color:#333;
+}
+
+.form-group{
+margin-bottom:18px;
+}
+
+label{
+display:block;
+margin-bottom:6px;
+font-weight:600;
+color:#444;
+}
+
+input, select{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+input:focus, select:focus{
+border-color:#4CAF50;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#388e3c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <a href="/view_product"><button>View Products</button></a>
+
+    <form action="/addproduct" method="POST">
+          
+        <!-- Product Name -->
+        <div class="form-group">
+            <label for="productName">Product Name</label>
+            <input 
+                type="text"
+                id="productName"
+                name="productName"
+                placeholder="Enter product name"
+                required
+            >
+        </div>
+
+        <!-- Product Price -->
+        <div class="form-group">
+            <label for="productPrice">Product Price</label>
+            <input 
+                type="number"
+                id="productPrice"
+                name="productPrice"
+                placeholder="Enter product price"
+                required
+            >
+        </div>
+
+        <!-- Product Quantity -->
+        <div class="form-group">
+            <label for="productQuantity">Product Quantity</label>
+            <input 
+                type="number"
+                id="productQuantity"
+                name="productQuantity"
+                placeholder="Enter quantity"
+                required
+            >
+        </div>
+
+        <!-- Product Stock -->
+        <div class="form-group">
+            <label for="productInStock">Product In Stock</label>
+            <select id="productInStock" name="productInStock" required>
+                <option value="">Select Status</option>
+                <option value="true">In Stock</option>
+                <option value="false">Out Of Stock</option>
+            </select>
+        </div>
+
+        <button type="submit">Register Product</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
